@@ -3,10 +3,42 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Let DSH agents read and scroll an explicitly connected Desktop sidebar browser",
-  "exports": {".": "./src/index.js", "./client": "./src/client.js"},
-  "files": ["src", "cordis.patch.yml", "README.md"],
-  "scripts": {"test": "node --test", "check": "node --check src/index.js && node --check src/client.js && node --check src/bridge.js && node --check src/page.js"},
-  "engines": {"node": ">=22", "dsh": "0.3.0-rc.4"},
-  "peerDependencies": {"@deepseek-ai/cordis": "*", "@deepseek-ai/dsh-tools": "0.3.0-rc.4", "@deepseek-ai/dsh-browser-use": "0.3.0-rc.4"},
-  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}, "client": {"platform": "web", "inject": []}}
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./lib/client.js"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "lib",
+    "scripts",
+    "TEST-RESULTS.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/client.js && node --check src/bridge.js && node --check src/page.js",
+    "build": "node scripts/build-client.mjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.3.0-rc.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-browser-use": "0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

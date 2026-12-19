@@ -4,7 +4,7 @@ DSH Desktop 侧栏浏览器的 AI 阅读插件原型。复用用户当前打开�
 
 ## 当前状态
 
-基于 DeepSeek Harness `0.3.0-rc.4` 官方源码接口编写。桥接队列已通过本地单元测试；尚未在真实 DSH Desktop 中验证插件装载、Electron guest 执行及 X 登录阅读，不能视为已完成端到端验收。网页端跨域 iframe 不支持此桥接。
+基于 DeepSeek Harness `0.3.0-rc.4` 官方源码接口编写。桥接队列及 Client bundle 注册已通过本地测试；尚未在真实 DSH Desktop 中验证插件装载、Electron guest 执行及 X 登录阅读，不能视为已完成端到端验收。网页端跨域 iframe 不支持此桥接。
 
 这是一个自定义 browser-use Provider，注册到 DSH 的 `browserUse`，自行提供阅读工具；并非把现有 Playwright MCP 全部工具直接转接过来。官方注册服务没有统一的浏览器操作接口。
 
@@ -58,3 +58,7 @@ npm test
 ```
 
 桌面验收必须额外验证：插件能装载；打开侧栏并连接后读取的确是同一页面；手动滚动与 AI 滚动共享位置；切换会话不能串读；断开后工具失败；X 登录后正文和原帖链接可读取。当前环境没有安装 DSH Desktop，因此未执行这些检查。
+
+## 本次实测尝试
+
+完整结果见 [TEST-RESULTS.md](TEST-RESULTS.md)。当前 DSH 安装被 `cdn.sheetjs.com` 的网络策略阻断，尚未启动桌面应用，也未完成公开网页的端到端读取。检查中修复了 Client 入口缺少 DSH ModuleLoader 注册 bundle 的问题；现在 `lib/client.js` 已预构建并随包分发，修改 Client 后需先安装开发依赖并执行 `npm run build`。
